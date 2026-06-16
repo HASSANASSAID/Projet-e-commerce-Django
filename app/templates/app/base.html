@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+{% load static %} 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'app/css/owl.carousel.min.css' %}">
+    <title>Dairy Products
+       {% block title %}{% endblock %}
+      </title>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-success" data-bs-theme="dark">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="/">
+      <img src="{% static 'app/images/product/Neel.png' %}" width="50" height="50" alt="Logo">
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMain">
+
+      <!-- Left Links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active text-white" href="/">Home</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            Products
+          </a>
+         <ul class="dropdown-menu">
+  <li><a class="dropdown-item" href="{% url 'category' 'ML' %}">Milk</a></li>
+  <li><a class="dropdown-item" href="{% url 'category' 'CR' %}">Curd</a></li>
+  <li><a class="dropdown-item" href="{% url 'category' 'MS' %}">Milkshake</a></li>
+  <li><a class="dropdown-item" href="{% url 'category' 'LS' %}">Lassi</a></li>
+  <li><a class="dropdown-item" href="{% url 'category' 'GH' %}">Ghee</a></li>
+  <li><a class="dropdown-item" href="{% url 'category' 'PN' %}">Paneer</a></li>
+  <li><a class="dropdown-item" href="{% url 'category' 'CZ' %}">Cheese</a></li>
+  <li><a class="dropdown-item" href="{% url 'category' 'IC' %}">Ice-cream</a></li>
+</ul>
+    </li>
+        <li class="nav-item">
+         <a class="nav-link text-white" href="{% url 'about' %}">About Us</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="{% url 'contact' %}">Contact Us</a>
+        </li>
+      </ul>
+
+      <!-- Search -->
+      <form class="d-flex me-3" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+
+      <!-- Profile Dropdown -->
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+            Nilesh
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+            <li><a class="dropdown-item" href="#">Orders</a></li>
+            <li><a class="dropdown-item" href="{% url 'changepassword' %}">Change Password</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link text-white">Cart 4</a>
+        </li>
+         <li class="nav-item">
+            <a href="#" class="nav-link text-white">Wishlist 4</a>
+        </li>
+         <li class="nav-item">
+            <a href="{%url 'login'%}" class="nav-link text-white">Login </a>
+        </li>
+         <li class="nav-item">
+            <a href="{% url 'registration' %}" class="nav-link text-white">Registration</a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+{% block banner-slider %}{% endblock banner-slider %}
+{% block information %}{% endblock information %}
+{% block content %}{% endblock content %}
+
+<footer class="container-fluid fixed-bottom bg-success  text-white text-center p-2 mt-5">
+  Copyright 2024
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="{% static 'app/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'app/js/myscript.js' %}"></script>
+
+</body>
+</html>

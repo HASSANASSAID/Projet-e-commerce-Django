@@ -1,0 +1,16 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block title %}Categories{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+  <h1 class="mb-4">Product Categories</h1>
+  <div class="list-group">
+    {% for category in categories %}
+    <a href="{% url 'category' category.code %}" class="list-group-item list-group-item-action">
+      {{ category.label }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

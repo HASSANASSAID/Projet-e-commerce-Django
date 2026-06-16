@@ -1,0 +1,46 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block title %}Category{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <ul class="list-group">
+                {% for t in title %}
+                <li class="list-group-item">
+                    <a href="{% url 'product-detail' t.pk %}" class="text-decoration-none text-dark">
+                        {{ t.title }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>          
+        <!-- Products -->
+        <div class="col-md-9">
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center">
+                        <img src="{{ product.product_image.url }}" class="card-img-top p-2" alt="{{ product.title }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.title }}</h5>
+                            <p class="card-text">
+                                <span class="text-danger fw-bold">Rs.{{ product.discounted_price }}/-</span>
+                                <span class="text-muted text-decoration-line-through ms-2">{{ product.selling_price }}</span>
+                            </p>
+                            <a href="{% url 'product-detail' product.pk %}" class="btn btn-success">View</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center">No products found.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock content %}
