@@ -31,6 +31,7 @@ urlpatterns = [
         template_name='registration/password_change_form.html',
         success_url='/'),
         name='passwordchange'),
+    path('passwordchangedone/', views.PasswordChangeDoneView.as_view(), name='passwordchangedone'),
 ]
 
 if settings.DEBUG:

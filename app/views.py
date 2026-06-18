@@ -123,6 +123,9 @@ class UpdateAddressView(LoginRequiredMixin, View):
 
 class ChangePasswordView(LoginRequiredMixin, PasswordChangeView):
     template_name = 'app/changepassword.html'
-    success_url = '/address/'
+    success_url = '/passwordchangedone/'
 
 
+class PasswordChangeDoneView(LoginRequiredMixin, View):
+    def get(self, request):
+        return render(request, "app/passewordchangedone.html")
